@@ -1,0 +1,14 @@
+# cartoon-eyes
+
+> MIT-licensed React 18+ library for customisable animated inline SVG eyes. Use it for app mascots, chatbots, cursor-following googly eyes, avatars and empty states. No runtime dependencies besides the React peer dependency; ESM with TypeScript declarations.
+
+- [Playground](https://tmrk.github.io/cartoon-eyes/): design eyes visually and copy JSX.
+- [Examples](https://tmrk.github.io/cartoon-eyes/examples.html): practical demos with copyable code.
+- [API reference](https://github.com/tmrk/cartoon-eyes#props): full props and recipes.
+- [Type declarations](https://raw.githubusercontent.com/tmrk/cartoon-eyes/master/src/components/src/CartoonEyes.d.ts): authoritative types.
+- [npm](https://www.npmjs.com/package/cartoon-eyes): install with `npm install cartoon-eyes`.
+- [Full integration guide](https://tmrk.github.io/cartoon-eyes/llms-full.txt): controlled gaze, blinking and framework compatibility.
+
+## Integration essentials
+
+Import named exports Eye or EyePair from 'cartoon-eyes'. EyePair synchronises gaze and blinks. In Next.js App Router, use a client component ('use client'). lensPosition is a [number, number] tuple with each axis from -100 to 100. Cursor tracking requires mapping pointer coordinates to lensPosition; there is no built-in followCursor prop. Do not combine controlled gaze with lensMovement unless intentionally enabling wandering. Provide reduced-motion handling in the calling application. Decorate with aria-hidden where appropriate.
