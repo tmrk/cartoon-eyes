@@ -16,13 +16,29 @@ towards any controlled position, one eye at a time or as a synchronised pair.
 Design an eye visually — shape, colours, eyelids, pupils, blinking, movement — and copy
 the matching React code.
 
+## Give your React app a personality
+
+Build cursor-following mascots, expressive AI assistant avatars, animated loading indicators and playful 404 pages with a few lines of React. The eyes are SVG, so they scale cleanly and can be styled without an animation framework.
+
+- [Interactive playground](https://tmrk.github.io/cartoon-eyes/) — design your own eyes and generate JSX.
+- [Live example gallery](https://tmrk.github.io/cartoon-eyes/examples.html) — four interactive recipes with copyable source.
+- [AI integration guide](https://tmrk.github.io/cartoon-eyes/llms.txt) — concise documentation for coding agents.
+
+For shadcn projects, the optional registry wrapper installs the npm package and exposes a local client component:
+
+```bash
+npx shadcn@latest add https://tmrk.github.io/cartoon-eyes/r/cartoon-eyes.json
+```
+
+The registry uses the same npm package rather than a separate implementation.
+
 ## Installation
 
 ```bash
 npm install cartoon-eyes
 ```
 
-No runtime dependencies. Ships as ESM with TypeScript declarations included.
+No additional runtime dependencies (React 18+ peer dependency). Ships as ESM with TypeScript declarations included.
 
 ## Quick start
 
@@ -252,7 +268,7 @@ and the pair will track it - both eyes together, without mirroring:
 
 ```jsx
 import { useEffect, useState } from 'react';
-import { Eye } from 'cartoon-eyes';
+import { EyePair } from 'cartoon-eyes';
 
 function FollowingEyes() {
   const [lens, setLens] = useState([0, 0]);
