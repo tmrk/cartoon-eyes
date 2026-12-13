@@ -2004,15 +2004,15 @@ function App() {
           </Typography>
         </Paper>
       </Box>
-      <Stack direction='row' sx={{ mt: 2.5, flexWrap: 'wrap', gap: 1 }}>
-        <Button size='small' variant='contained' color='secondary' component={Link} href='./examples.html'>Live examples</Button>
-        <Button size='small' variant='contained' component={Link} href='./llms.txt' sx={{ backgroundColor: PAPER, color: INK }}>AI integration docs</Button>
-      </Stack>
       <Stack direction='row' sx={{ mt: 2.5, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
         <Typography variant='body2' color='text.secondary' sx={{ fontWeight: 600 }}>
           MIT © <Link href='https://github.com/tmrk' target='_blank' rel='noopener' color='inherit'>Tamas Marki</Link>
         </Typography>
         <Typography variant='body2' color='text.secondary' sx={{ fontWeight: 600 }}>
+          <Link href='./examples.html' color='inherit'>Examples</Link>
+          {' · '}
+          <Link href='./llms.txt' color='inherit'>llms.txt</Link>
+          {' · '}
           <Link href='https://www.npmjs.com/package/cartoon-eyes' target='_blank' rel='noopener' color='inherit'>
             cartoon-eyes on npm
           </Link>
@@ -2238,7 +2238,6 @@ function App() {
           cartoon-eyes<Box component='span' sx={{ color: CORAL }}>.</Box>
         </Typography>
         <Stack direction='row' spacing={0.75}>
-          <Link href='./examples.html' sx={{ alignSelf: 'center', fontSize: 12, fontWeight: 700 }}>Examples</Link>
           <Button size='small' variant='contained' color='secondary' disableElevation onClick={surpriseMe}>
             Surprise
           </Button>

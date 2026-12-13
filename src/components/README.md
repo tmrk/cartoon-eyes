@@ -20,17 +20,16 @@ the matching React code.
 
 Build cursor-following mascots, expressive AI assistant avatars, animated loading indicators and playful 404 pages with a few lines of React. The eyes are SVG, so they scale cleanly and can be styled without an animation framework.
 
-- [Interactive playground](https://tmrk.github.io/cartoon-eyes/) — design your own eyes and generate JSX.
-- [Live example gallery](https://tmrk.github.io/cartoon-eyes/examples.html) — four interactive recipes with copyable source.
-- [AI integration guide](https://tmrk.github.io/cartoon-eyes/llms.txt) — concise documentation for coding agents.
+- [Interactive playground](https://tmrk.github.io/cartoon-eyes/): design your own eyes and generate JSX.
+- [Live example gallery](https://tmrk.github.io/cartoon-eyes/examples.html): four interactive recipes with copyable source.
+- [AI integration guide](https://tmrk.github.io/cartoon-eyes/llms.txt): concise documentation for coding agents.
 
-For shadcn projects, the optional registry wrapper installs the npm package and exposes a local client component:
+For shadcn projects there is also a registry item. It adds the `cartoon-eyes` npm package
+and a small local client component that re-exports it, so there is no separate copy of the code:
 
 ```bash
 npx shadcn@latest add https://tmrk.github.io/cartoon-eyes/r/cartoon-eyes.json
 ```
-
-The registry uses the same npm package rather than a separate implementation.
 
 ## Installation
 

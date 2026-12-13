@@ -7,17 +7,7 @@
       "name": "cartoon-eyes",
       "type": "registry:component",
       "title": "Cartoon Eyes",
-      "description": "Animated SVG eyes for React. Supports synchronised pairs, controlled gaze, blinking and customisable geometry.",
-      "dependencies": [
-        "cartoon-eyes@^3.1.0"
-      ],
-      "files": [
-        {
-          "path": "components/cartoon-eyes.tsx",
-          "type": "registry:component",
-          "content": "'use client';\n\n// The renderer remains in the versioned MIT-licensed npm package.\nexport { Eye, EyePair } from 'cartoon-eyes';\nexport type { EyeProps, EyePairProps } from 'cartoon-eyes';\n"
-        }
-      ]
+      "description": "Animated SVG eyes for React: single eyes and synchronised pairs with controlled gaze, blinking and customisable geometry."
     }
   ]
 }

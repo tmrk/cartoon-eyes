@@ -1,37 +1,41 @@
 # cartoon-eyes
 
-> MIT-licensed React 18+ library for customisable animated inline SVG eyes. Use it for app mascots, chatbots, cursor-following googly eyes, avatars and empty states. No runtime dependencies besides the React peer dependency; ESM with TypeScript declarations.
+> MIT-licensed React 18+ library for customisable animated inline SVG eyes: app mascots, chatbot avatars, cursor-following googly eyes and playful loading or 404 states. It exports `Eye` and `EyePair`, has no dependency besides the React peer dependency, and ships as ESM with TypeScript declarations.
 
-- [Playground](https://tmrk.github.io/cartoon-eyes/): design eyes visually and copy JSX.
-- [Examples](https://tmrk.github.io/cartoon-eyes/examples.html): practical demos with copyable code.
-- [API reference](https://github.com/tmrk/cartoon-eyes#props): full props and recipes.
-- [Type declarations](https://raw.githubusercontent.com/tmrk/cartoon-eyes/master/src/components/src/CartoonEyes.d.ts): authoritative types.
-- [npm](https://www.npmjs.com/package/cartoon-eyes): install with `npm install cartoon-eyes`.
-- [Full integration guide](https://tmrk.github.io/cartoon-eyes/llms-full.txt): controlled gaze, blinking and framework compatibility.
+Notes for coding agents:
 
-## Integration essentials
-
-Import named exports Eye or EyePair from 'cartoon-eyes'. EyePair synchronises gaze and blinks. In Next.js App Router, use a client component ('use client'). lensPosition is a [number, number] tuple with each axis from -100 to 100. Cursor tracking requires mapping pointer coordinates to lensPosition; there is no built-in followCursor prop. Do not combine controlled gaze with lensMovement unless intentionally enabling wandering. Provide reduced-motion handling in the calling application. Decorate with aria-hidden where appropriate.
-
----
-
-# Cartoon Eyes for React
+- Install with `npm install cartoon-eyes`, then `import { Eye, EyePair } from 'cartoon-eyes'`. `EyePair` draws two eyes that look the same way and blink together. Its `size` is the size of one eye, and `gap` is a percentage of that size, measured between the eyes themselves.
+- `lensPosition` is `[x, y]`, each axis from -100 (left/top) to 100 (right/bottom). It is fully controlled: there is no built-in cursor-following prop, so map the pointer position to that range yourself.
+- `lensMovement` (`true`, or a wander interval in ms) makes the eyes look around at random, and `lensPosition` is ignored while it is on. Use one or the other. In an `EyePair`, a `leftEye` or `rightEye` override that names `lensPosition` holds that eye's gaze fixed.
+- `blinking` (`true`, or the blink duration in ms) blinks on a timer. In an `EyePair` both eyes share one blink clock.
+- Geometry props such as `scleraWidth`, `irisSize` and `pupilSize` are percentages of their parent shape, not pixels. Only `size`, `width` and `height` set the rendered SVG size.
+- The component uses hooks and timers: in the Next.js App Router, import it from a client component (`'use client'`).
+- The eyes do not react to `prefers-reduced-motion` themselves, so turn off `blinking`, `lensMovement` and cursor tracking in your app when it is set.
+- Give a meaningful eye a `title`; wrap a purely decorative one in an element with `aria-hidden="true"`.
 
 A tiny, dependency-free React component for rendering customisable animated cartoon
 eyes as inline SVG. Make them blink, wander randomly, follow the mouse cursor or look
 towards any controlled position, one eye at a time or as a synchronised pair.
 
-![Two cartoon eyes blinking and glancing around](docs/demo.svg)
-
-[![npm version](https://img.shields.io/npm/v/cartoon-eyes)](https://www.npmjs.com/package/cartoon-eyes)
-[![build status](https://img.shields.io/github/actions/workflow/status/tmrk/cartoon-eyes/ci.yml?branch=master)](https://github.com/tmrk/cartoon-eyes/actions/workflows/ci.yml)
-[![package size](https://img.shields.io/npm/unpacked-size/cartoon-eyes?label=size)](https://bundlephobia.com/package/cartoon-eyes)
-[![licence](https://img.shields.io/npm/l/cartoon-eyes)](LICENSE)
-
 ### 👉 [Try the live playground](https://tmrk.github.io/cartoon-eyes/)
 
-Design an eye visually — shape, colours, eyelids, pupils, blinking, movement — and copy
+Design an eye visually (shape, colours, eyelids, pupils, blinking, movement) and copy
 the matching React code.
+
+## Give your React app a personality
+
+Build cursor-following mascots, expressive AI assistant avatars, animated loading indicators and playful 404 pages with a few lines of React. The eyes are SVG, so they scale cleanly and can be styled without an animation framework.
+
+- [Interactive playground](https://tmrk.github.io/cartoon-eyes/): design your own eyes and generate JSX.
+- [Live example gallery](https://tmrk.github.io/cartoon-eyes/examples.html): four interactive recipes with copyable source.
+- [AI integration guide](https://tmrk.github.io/cartoon-eyes/llms.txt): concise documentation for coding agents.
+
+For shadcn projects there is also a registry item. It adds the `cartoon-eyes` npm package
+and a small local client component that re-exports it, so there is no separate copy of the code:
+
+```bash
+npx shadcn@latest add https://tmrk.github.io/cartoon-eyes/r/cartoon-eyes.json
+```
 
 ## Installation
 
@@ -39,7 +43,7 @@ the matching React code.
 npm install cartoon-eyes
 ```
 
-No runtime dependencies. Ships as ESM with TypeScript declarations included.
+No additional runtime dependencies (React 18+ peer dependency). Ships as ESM with TypeScript declarations included.
 
 ## Quick start
 
@@ -227,7 +231,7 @@ is inherited from the shared clock it left, so the gaze reads exactly as written
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `gap` | number | `20` | Space between the eyes as a % of one eye's nominal size, so the proportions hold at any size: `0` sets the two drawing areas side by side, `100` leaves a whole eye between them |
+| `gap` | number | `20` | Space between the eyes as a % of one eye's nominal size, so the proportions hold at any size. It is measured between the eyes themselves, not their drawing areas: `0` sets the two side by side whatever `scleraWidth` is, `100` leaves a whole eye between them |
 | `eyeRotation` | number | `0` | Mirrored tilt in degrees, positive turning the eyes outwards |
 | `leftEye`, `rightEye` | `EyeProps` | - | Props for one eye, overriding the shared ones |
 | `size`, `width`, `height` | number \| string | `100` | The nominal size of **one** eye, which `gap` is measured against |
@@ -236,7 +240,9 @@ is inherited from the shared clock it left, so the gaze reads exactly as written
 | every other `Eye` prop | | | Shared by both eyes |
 
 The eyes sit in an inline flex wrapper with the class `cartoon-eye-pair`, so a
-pair flows like an image and can be placed with plain CSS.
+pair flows like an image and can be placed with plain CSS. The gap itself is an
+inline-start margin on the second eye rather than the wrapper's `column-gap`,
+because a narrow sclera can make it a negative length.
 
 ## Recipes
 
@@ -526,6 +532,17 @@ rendering and hydration work as expected; animation starts on the client.
   whatever contains it) if you need it; `rotation` and `eyeRotation` are
   unchanged. An old `pairRotation` prop is ignored rather than throwing.
 
+### v3.1
+
+- **Changed:** `EyePair` measures `gap` between the eyes themselves rather than
+  between their drawing areas. A sclera narrower than its box leaves slack down
+  the inner side of each eye, and that slack now comes off the gap, so `gap={0}`
+  really does set the two eyes side by side whatever `scleraWidth` is. A pair
+  drawn with the default full-width sclera is unchanged; one with a narrower
+  sclera now sits closer together, so widen `gap` to taste. The gap is set as an
+  inline-start margin on the second eye rather than as the wrapper's
+  `column-gap`, since it can now be a negative length.
+
 ## Changes in v2
 
 - **Fixed:** dark `scleraColor` values no longer make the iris and lids fade out
@@ -576,24 +593,6 @@ rendering and hydration work as expected; animation starts on the client.
   (`#RRGGBBAA`, or the `#RGBA` shorthand), split into `fill` and `fill-opacity`
   on the shape itself. A half-transparent glint is `catchlightColor='#FFFFFF80'`.
 - `Eye` is otherwise unchanged: same props, same rendering.
-
-## Repository layout
-
-- **Root**: the playground app (React + Vite + MUI), deployed to GitHub Pages.
-- **[`src/components/`](src/components)**: the `cartoon-eyes` npm package itself
-  (its [README](src/components/README.md) is what npm shows).
-
-## Development
-
-```
-npm install
-npm start          # playground dev server on http://localhost:3000
-npm run build      # production build of the playground
-npm run deploy     # publish the playground to GitHub Pages
-
-cd src/components
-npm run build      # build the npm package (dist/)
-```
 
 ## Licence
 

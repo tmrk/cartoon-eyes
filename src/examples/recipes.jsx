@@ -1,7 +1,11 @@
-'use client';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EyePair } from '../components/src/CartoonEyes';
 
+// Each recipe is copied from this file as it stands, so keep the top-level
+// declarations separated by blank lines and the imports on one line each: see
+// buildSnippets in snippets.js, which works out the helpers a recipe needs.
+
+// the eyes keep still until we know the visitor has not asked for reduced motion
 function useMotionAllowed() {
   const [allowed, setAllowed] = useState(false);
   useEffect(() => {
@@ -112,7 +116,7 @@ export function LostPage() {
     <div style={{ minHeight: 210, width: '100%', display: 'grid', placeItems: 'center',
       background: '#f5dcf4', color: '#29223a', textAlign: 'center', padding: 18 }}>
       <div>
-        <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center',
+        <div role="img" aria-label="404" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 76, fontWeight: 900, lineHeight: 1 }}>
           4<EyePair {...eyeStyle} size={37} gap={0} eyeRotation={8}
             blinking={motion} lensMovement={motion ? 1100 : false} />4
