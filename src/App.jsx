@@ -2004,6 +2004,10 @@ function App() {
           </Typography>
         </Paper>
       </Box>
+      <Stack direction='row' sx={{ mt: 2.5, flexWrap: 'wrap', gap: 1 }}>
+        <Button size='small' variant='contained' color='secondary' component={Link} href='./examples.html'>Live examples</Button>
+        <Button size='small' variant='contained' component={Link} href='./llms.txt' sx={{ backgroundColor: PAPER, color: INK }}>AI integration docs</Button>
+      </Stack>
       <Stack direction='row' sx={{ mt: 2.5, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
         <Typography variant='body2' color='text.secondary' sx={{ fontWeight: 600 }}>
           MIT © <Link href='https://github.com/tmrk' target='_blank' rel='noopener' color='inherit'>Tamas Marki</Link>
@@ -2234,6 +2238,7 @@ function App() {
           cartoon-eyes<Box component='span' sx={{ color: CORAL }}>.</Box>
         </Typography>
         <Stack direction='row' spacing={0.75}>
+          <Link href='./examples.html' sx={{ alignSelf: 'center', fontSize: 12, fontWeight: 700 }}>Examples</Link>
           <Button size='small' variant='contained' color='secondary' disableElevation onClick={surpriseMe}>
             Surprise
           </Button>
@@ -2374,6 +2379,7 @@ function App() {
                 npm i cartoon-eyes
               </Box>
               <CopyButton getText={() => 'npm install cartoon-eyes'} />
+              <Button size='small' variant='contained' color='secondary' component={Link} href='./examples.html'>Examples</Button>
               <Button size='small' variant='contained' disableElevation component={Link}
                 href='https://github.com/tmrk/cartoon-eyes' target='_blank' rel='noopener'
                 sx={{ backgroundColor: PAPER, color: INK, '&:hover': { backgroundColor: TINT } }}>
