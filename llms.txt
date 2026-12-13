@@ -1,0 +1,27 @@
+# cartoon-eyes
+
+> MIT-licensed React 18+ library for customisable animated inline SVG eyes: app mascots, chatbot avatars, cursor-following googly eyes and playful loading or 404 states. It exports `Eye` and `EyePair`, has no dependency besides the React peer dependency, and ships as ESM with TypeScript declarations.
+
+Notes for coding agents:
+
+- Install with `npm install cartoon-eyes`, then `import { Eye, EyePair } from 'cartoon-eyes'`. `EyePair` draws two eyes that look the same way and blink together. Its `size` is the size of one eye, and `gap` is a percentage of that size, measured between the eyes themselves.
+- `lensPosition` is `[x, y]`, each axis from -100 (left/top) to 100 (right/bottom). It is fully controlled: there is no built-in cursor-following prop, so map the pointer position to that range yourself.
+- `lensMovement` (`true`, or a wander interval in ms) makes the eyes look around at random, and `lensPosition` is ignored while it is on. Use one or the other. In an `EyePair`, a `leftEye` or `rightEye` override that names `lensPosition` holds that eye's gaze fixed.
+- `blinking` (`true`, or the blink duration in ms) blinks on a timer. In an `EyePair` both eyes share one blink clock.
+- Geometry props such as `scleraWidth`, `irisSize` and `pupilSize` are percentages of their parent shape, not pixels. Only `size`, `width` and `height` set the rendered SVG size.
+- The component uses hooks and timers: in the Next.js App Router, import it from a client component (`'use client'`).
+- The eyes do not react to `prefers-reduced-motion` themselves, so turn off `blinking`, `lensMovement` and cursor tracking in your app when it is set.
+- Give a meaningful eye a `title`; wrap a purely decorative one in an element with `aria-hidden="true"`.
+
+## Docs
+
+- [Playground](https://tmrk.github.io/cartoon-eyes/): design eyes visually and copy the JSX.
+- [Examples](https://tmrk.github.io/cartoon-eyes/examples.html): four live recipes with copyable code.
+- [API reference](https://github.com/tmrk/cartoon-eyes#props): every prop, with recipes.
+- [Type declarations](https://raw.githubusercontent.com/tmrk/cartoon-eyes/master/src/components/src/CartoonEyes.d.ts): the authoritative prop types.
+
+## Optional
+
+- [Full documentation in one file](https://tmrk.github.io/cartoon-eyes/llms-full.txt): the whole package README.
+- [npm package](https://www.npmjs.com/package/cartoon-eyes)
+- [shadcn registry item](https://tmrk.github.io/cartoon-eyes/r/cartoon-eyes.json): adds the npm package and a local client wrapper.

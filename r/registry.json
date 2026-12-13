@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "cartoon-eyes",
+  "homepage": "https://tmrk.github.io/cartoon-eyes/",
+  "items": [
+    {
+      "name": "cartoon-eyes",
+      "type": "registry:component",
+      "title": "Cartoon Eyes",
+      "description": "Animated SVG eyes for React: single eyes and synchronised pairs with controlled gaze, blinking and customisable geometry."
+    }
+  ]
+}
