@@ -2009,6 +2009,10 @@ function App() {
           MIT © <Link href='https://github.com/tmrk' target='_blank' rel='noopener' color='inherit'>Tamas Marki</Link>
         </Typography>
         <Typography variant='body2' color='text.secondary' sx={{ fontWeight: 600 }}>
+          <Link href='./examples.html' color='inherit'>Examples</Link>
+          {' · '}
+          <Link href='./llms.txt' color='inherit'>llms.txt</Link>
+          {' · '}
           <Link href='https://www.npmjs.com/package/cartoon-eyes' target='_blank' rel='noopener' color='inherit'>
             cartoon-eyes on npm
           </Link>
@@ -2374,6 +2378,7 @@ function App() {
                 npm i cartoon-eyes
               </Box>
               <CopyButton getText={() => 'npm install cartoon-eyes'} />
+              <Button size='small' variant='contained' color='secondary' component={Link} href='./examples.html'>Examples</Button>
               <Button size='small' variant='contained' disableElevation component={Link}
                 href='https://github.com/tmrk/cartoon-eyes' target='_blank' rel='noopener'
                 sx={{ backgroundColor: PAPER, color: INK, '&:hover': { backgroundColor: TINT } }}>

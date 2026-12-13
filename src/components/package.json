@@ -1,7 +1,7 @@
 {
   "name": "cartoon-eyes",
-  "version": "3.1.0",
-  "description": "Dependency-free React components for customisable animated SVG cartoon eyes: blinking, random wandering and controlled cursor-following movement, as a single eye or a synchronised pair",
+  "version": "3.1.1",
+  "description": "Animated SVG eyes for React: create interactive mascots, chatbot avatars and cursor-following googly eyes with customisable blinking, gaze and appearance.",
   "private": false,
   "type": "module",
   "main": "./dist/CartoonEyes.js",
@@ -35,7 +35,15 @@
     "mouse-follow",
     "eye-tracking",
     "mascot",
-    "avatar"
+    "avatar",
+    "chatbot",
+    "ai-assistant",
+    "animated-mascot",
+    "interactive-ui",
+    "react-animation",
+    "svg-eyes",
+    "typescript",
+    "shadcn"
   ],
   "scripts": {
     "build": "esbuild src/CartoonEyes.jsx --jsx=automatic --format=esm --outfile=dist/CartoonEyes.js",
@@ -46,7 +54,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tmrk/cartoon-eyes.git"
+    "url": "git+https://github.com/tmrk/cartoon-eyes.git",
+    "directory": "src/components"
   },
   "author": "Tamas Marki",
   "license": "MIT",
